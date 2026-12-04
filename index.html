@@ -1,18 +1,911 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta name="theme-color" content="#10151d" />
+        <meta
+            name="description"
+            content="Skill Check 019 — Test your understanding of CSS opacity, transparency, RGBA, HSLA and alpha colors."
+        />
 
-<body>
-    start
+        <title>019 — Opacity & Transparency | Skill Check</title>
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <!-- =========================================
+            BACKGROUND
+        ========================================== -->
+
+        <div class="background-effects" aria-hidden="true">
+            <div class="ambient ambient-one"></div>
+            <div class="ambient ambient-two"></div>
+            <div class="ambient ambient-three"></div>
+            <div class="background-grid"></div>
+            <div class="background-noise"></div>
+        </div>
+
+        <!-- =========================================
+            APP
+        ========================================== -->
+
+        <div class="app-shell">
+            <!-- =====================================
+                HEADER
+            ====================================== -->
+
+            <header class="site-header">
+                <a
+                    href="#"
+                    class="brand"
+                    aria-label="Translucent skill check home"
+                >
+                    <span class="brand-mark" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="brand-copy">
+                        <span class="brand-name">TRANSLUCENT</span>
+                        <span class="brand-subtitle">
+                            CSS LAB / SKILL CHECK
+                        </span>
+                    </span>
+                </a>
+
+                <div class="header-meta">
+                    <span class="header-course">CSS FUNDAMENTALS</span>
+
+                    <span class="header-divider"></span>
+
+                    <span class="header-lesson">
+                        <span class="header-lesson-label">LESSON</span>
+                        <span class="header-lesson-number">019</span>
+                    </span>
+                </div>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                >
+                    <span></span>
+                    <span></span>
+                </button>
+            </header>
+
+            <!-- =====================================
+                MOBILE NAVIGATION
+            ====================================== -->
+
+            <nav
+                class="mobile-nav"
+                id="mobile-nav"
+                aria-label="Main navigation"
+                hidden
+            >
+                <a href="#overview">Overview</a>
+                <a href="#quiz">Skill check</a>
+                <a href="#results">Results</a>
+
+                <a
+                    href="https://github.com/freetimezp/school-019-opacity"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Learning project
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </nav>
+
+            <!-- =====================================
+                MAIN CONTENT
+            ====================================== -->
+
+            <main class="main-content">
+                <!-- =================================
+                    INTRO / OVERVIEW
+                ================================== -->
+
+                <section class="intro-section" id="overview">
+                    <div class="intro-content">
+                        <div class="eyebrow">
+                            <span class="eyebrow-line"></span>
+                            <span>INTERACTIVE KNOWLEDGE TEST</span>
+                            <span class="eyebrow-number">019 / 1000</span>
+                        </div>
+
+                        <h1>
+                            See through
+                            <span class="title-accent">the layers.</span>
+                        </h1>
+
+                        <p class="intro-description">
+                            Understand how opacity, transparency and alpha
+                            channels influence the way colors and elements
+                            appear on screen.
+                        </p>
+
+                        <div class="intro-tags">
+                            <span>CSS OPACITY</span>
+                            <span>RGBA / HSLA</span>
+                            <span>ALPHA COLORS</span>
+                        </div>
+
+                        <div class="intro-actions">
+                            <a
+                                href="#quiz"
+                                class="primary-button"
+                                id="start-quiz"
+                            >
+                                <span>Start skill check</span>
+                                <span class="button-arrow" aria-hidden="true">
+                                    ↗
+                                </span>
+                            </a>
+
+                            <div class="intro-duration">
+                                <span class="duration-icon" aria-hidden="true">
+                                    ◷
+                                </span>
+                                <span>10–15 MIN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISUAL HERO -->
+                    <div class="intro-visual" aria-hidden="true">
+                        <div class="visual-label visual-label-top">
+                            <span class="status-dot"></span>
+                            ALPHA / 01
+                        </div>
+
+                        <div class="layer-stage">
+                            <div class="layer-shadow"></div>
+
+                            <div class="glass-layer glass-layer-back">
+                                <span>01</span>
+                            </div>
+
+                            <div class="glass-layer glass-layer-middle">
+                                <span>02</span>
+                            </div>
+
+                            <div class="glass-layer glass-layer-front">
+                                <span>03</span>
+                            </div>
+
+                            <div
+                                class="layer-crosshair layer-crosshair-one"
+                            ></div>
+                            <div
+                                class="layer-crosshair layer-crosshair-two"
+                            ></div>
+                        </div>
+
+                        <div class="visual-label visual-label-bottom">
+                            <span>TRANSPARENCY STUDY</span>
+                            <span>0.00 — 1.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    TOPIC OVERVIEW
+                ================================== -->
+
+                <section class="topic-section" aria-labelledby="topic-title">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">
+                                WHAT YOU WILL TEST
+                            </span>
+                            <h2 id="topic-title">
+                                Four layers of understanding.
+                            </h2>
+                        </div>
+
+                        <span class="section-index">01 — 04</span>
+                    </div>
+
+                    <div class="topic-grid">
+                        <article class="topic-card topic-card-one">
+                            <span class="topic-number">01</span>
+
+                            <div
+                                class="topic-icon opacity-icon"
+                                aria-hidden="true"
+                            >
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <h3>Opacity</h3>
+
+                            <p>
+                                Understand the opacity property and how it
+                                affects an entire element.
+                            </p>
+
+                            <span class="topic-code">opacity: 0.5;</span>
+                        </article>
+
+                        <article class="topic-card topic-card-two">
+                            <span class="topic-number">02</span>
+
+                            <div
+                                class="topic-icon transparency-icon"
+                                aria-hidden="true"
+                            >
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <h3>Transparency</h3>
+
+                            <p>
+                                Compare transparent backgrounds with transparent
+                                elements.
+                            </p>
+
+                            <span class="topic-code">transparent</span>
+                        </article>
+
+                        <article class="topic-card topic-card-three">
+                            <span class="topic-number">03</span>
+
+                            <div
+                                class="topic-icon alpha-icon"
+                                aria-hidden="true"
+                            >
+                                <span>A</span>
+                            </div>
+
+                            <h3>Alpha colors</h3>
+
+                            <p>
+                                Explore RGBA, HSLA and the alpha channel inside
+                                CSS color values.
+                            </p>
+
+                            <span class="topic-code">rgb(255 90 70 / 50%)</span>
+                        </article>
+
+                        <article class="topic-card topic-card-four">
+                            <span class="topic-number">04</span>
+
+                            <div class="topic-icon hex-icon" aria-hidden="true">
+                                <span>#</span>
+                            </div>
+
+                            <h3>HEX alpha</h3>
+
+                            <p>
+                                Read eight-digit hexadecimal colors and
+                                understand their transparency values.
+                            </p>
+
+                            <span class="topic-code">#FF6B4A80</span>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    QUIZ SECTION
+                ================================== -->
+
+                <section
+                    class="quiz-section"
+                    id="quiz"
+                    aria-labelledby="quiz-title"
+                >
+                    <div class="quiz-heading">
+                        <div>
+                            <span class="section-kicker">
+                                KNOWLEDGE CHECK / 019
+                            </span>
+                            <h2 id="quiz-title">Test your understanding.</h2>
+                        </div>
+
+                        <div class="quiz-heading-status">
+                            <span class="status-dot"></span>
+                            <span>READY TO BEGIN</span>
+                        </div>
+                    </div>
+
+                    <!-- QUIZ INTRO STATE -->
+
+                    <div class="quiz-start-panel" id="quiz-start-panel">
+                        <div class="start-panel-content">
+                            <div class="start-panel-icon" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <span class="start-panel-label">
+                                YOUR CHALLENGE
+                            </span>
+
+                            <h3>Can you see the difference?</h3>
+
+                            <p>
+                                Answer questions, inspect code examples and
+                                apply what you know about CSS transparency.
+                            </p>
+
+                            <div class="start-panel-stats">
+                                <div>
+                                    <strong id="total-questions">20</strong>
+                                    <span>QUESTIONS</span>
+                                </div>
+
+                                <div>
+                                    <strong>04</strong>
+                                    <span>TOPICS</span>
+                                </div>
+
+                                <div>
+                                    <strong>100%</strong>
+                                    <span>FOCUS</span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="primary-button start-button"
+                                id="begin-button"
+                                type="button"
+                            >
+                                <span>Begin challenge</span>
+                                <span class="button-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="start-panel-decoration" aria-hidden="true">
+                            <div
+                                class="decoration-ring decoration-ring-one"
+                            ></div>
+                            <div
+                                class="decoration-ring decoration-ring-two"
+                            ></div>
+                            <div
+                                class="decoration-ring decoration-ring-three"
+                            ></div>
+                            <span class="decoration-center">019</span>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE QUIZ -->
+
+                    <div class="quiz-workspace" id="quiz-workspace" hidden>
+                        <!-- Progress -->
+                        <div class="quiz-progress-area">
+                            <div class="quiz-progress-top">
+                                <span class="progress-label">
+                                    QUESTION
+                                    <strong id="current-question">01</strong>
+                                    <span class="progress-separator">/</span>
+                                    <span id="question-total">20</span>
+                                </span>
+
+                                <span
+                                    class="progress-percentage"
+                                    id="progress-percentage"
+                                >
+                                    0% COMPLETED
+                                </span>
+                            </div>
+
+                            <div
+                                class="progress-track"
+                                role="progressbar"
+                                aria-label="Quiz progress"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0"
+                                id="progress-track"
+                            >
+                                <span
+                                    class="progress-fill"
+                                    id="progress-fill"
+                                ></span>
+                            </div>
+                        </div>
+
+                        <!-- Question -->
+                        <div class="question-layout">
+                            <div class="question-main">
+                                <div class="question-meta">
+                                    <span
+                                        class="question-category"
+                                        id="question-category"
+                                    >
+                                        OPACITY
+                                    </span>
+
+                                    <span
+                                        class="question-type"
+                                        id="question-type"
+                                    >
+                                        SINGLE ANSWER
+                                    </span>
+                                </div>
+
+                                <h3 class="question-title" id="question-title">
+                                    Loading question...
+                                </h3>
+
+                                <p
+                                    class="question-description"
+                                    id="question-description"
+                                >
+                                    Choose the correct answer.
+                                </p>
+
+                                <!-- Optional visual example -->
+                                <div
+                                    class="question-visual"
+                                    id="question-visual"
+                                    hidden
+                                    aria-label="Question visual example"
+                                >
+                                    <div
+                                        class="question-visual-content"
+                                        id="question-visual-content"
+                                    ></div>
+                                </div>
+
+                                <!-- Optional code example -->
+                                <div
+                                    class="code-example"
+                                    id="code-example"
+                                    hidden
+                                >
+                                    <div class="code-example-header">
+                                        <span class="code-example-title">
+                                            CSS EXAMPLE
+                                        </span>
+                                        <span class="code-example-language">
+                                            CSS
+                                        </span>
+                                    </div>
+
+                                    <pre><code id="question-code"></code></pre>
+                                </div>
+
+                                <!-- Answers -->
+                                <div class="answers-area">
+                                    <div class="answers-heading">
+                                        <span id="answers-instruction">
+                                            SELECT ONE ANSWER
+                                        </span>
+
+                                        <span
+                                            class="answers-hint"
+                                            id="answers-hint"
+                                        >
+                                            Choose carefully
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        class="answers-list"
+                                        id="answers-list"
+                                        role="group"
+                                        aria-label="Answer options"
+                                    >
+                                        <!-- JavaScript inserts answer options -->
+                                    </div>
+                                </div>
+
+                                <!-- Feedback -->
+                                <div
+                                    class="answer-feedback"
+                                    id="answer-feedback"
+                                    role="status"
+                                    aria-live="polite"
+                                    hidden
+                                >
+                                    <div class="feedback-heading">
+                                        <span
+                                            class="feedback-indicator"
+                                            id="feedback-indicator"
+                                        ></span>
+                                        <strong id="feedback-title">
+                                            Correct!
+                                        </strong>
+                                    </div>
+
+                                    <p id="feedback-text"></p>
+                                </div>
+
+                                <!-- Navigation -->
+                                <div class="question-controls">
+                                    <button
+                                        class="secondary-button"
+                                        id="previous-button"
+                                        type="button"
+                                        disabled
+                                    >
+                                        <span aria-hidden="true">←</span>
+                                        Previous
+                                    </button>
+
+                                    <button
+                                        class="primary-button"
+                                        id="next-button"
+                                        type="button"
+                                        disabled
+                                    >
+                                        <span id="next-button-label"
+                                            >Check answer</span
+                                        >
+                                        <span
+                                            class="button-arrow"
+                                            aria-hidden="true"
+                                        >
+                                            →
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Sidebar -->
+                            <aside class="quiz-sidebar">
+                                <div class="sidebar-card sidebar-progress">
+                                    <span class="sidebar-label">
+                                        YOUR PROGRESS
+                                    </span>
+
+                                    <div class="sidebar-progress-value">
+                                        <strong id="sidebar-answered">0</strong>
+                                        <span>/ 20</span>
+                                    </div>
+
+                                    <div class="sidebar-progress-track">
+                                        <span id="sidebar-progress-fill"></span>
+                                    </div>
+
+                                    <p>Questions answered</p>
+                                </div>
+
+                                <div class="sidebar-card sidebar-map">
+                                    <div class="sidebar-map-heading">
+                                        <span class="sidebar-label">
+                                            QUESTION MAP
+                                        </span>
+                                        <span class="map-count" id="map-count">
+                                            00 / 20
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        class="question-map"
+                                        id="question-map"
+                                        aria-label="Question navigation"
+                                    >
+                                        <!-- JavaScript inserts question indicators -->
+                                    </div>
+
+                                    <div class="map-legend">
+                                        <span>
+                                            <i
+                                                class="legend-dot legend-current"
+                                            ></i>
+                                            Current
+                                        </span>
+                                        <span>
+                                            <i
+                                                class="legend-dot legend-answered"
+                                            ></i>
+                                            Answered
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="sidebar-note">
+                                    <span
+                                        class="note-symbol"
+                                        aria-hidden="true"
+                                    >
+                                        i
+                                    </span>
+
+                                    <p>
+                                        You can move between questions. Your
+                                        answers remain saved during this
+                                        attempt.
+                                    </p>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+
+                    <!-- =================================
+                        RESULTS SCREEN
+                    ================================== -->
+
+                    <div class="results-screen" id="results-screen" hidden>
+                        <div class="results-topline">
+                            <span class="section-kicker">
+                                CHALLENGE COMPLETED
+                            </span>
+                            <span class="results-lesson">
+                                SKILL CHECK / 019
+                            </span>
+                        </div>
+
+                        <div class="results-main">
+                            <div class="results-score-area">
+                                <div class="score-ring" id="score-ring">
+                                    <svg
+                                        viewBox="0 0 180 180"
+                                        aria-hidden="true"
+                                    >
+                                        <circle
+                                            class="score-ring-track"
+                                            cx="90"
+                                            cy="90"
+                                            r="78"
+                                        ></circle>
+
+                                        <circle
+                                            class="score-ring-progress"
+                                            id="score-ring-progress"
+                                            cx="90"
+                                            cy="90"
+                                            r="78"
+                                        ></circle>
+                                    </svg>
+
+                                    <div class="score-ring-content">
+                                        <strong id="score-percentage">
+                                            0%
+                                        </strong>
+                                        <span>YOUR SCORE</span>
+                                    </div>
+                                </div>
+
+                                <div class="results-message">
+                                    <span
+                                        class="results-status"
+                                        id="results-status"
+                                    >
+                                        COMPLETED
+                                    </span>
+
+                                    <h3 id="results-title">Well done!</h3>
+
+                                    <p id="results-description">
+                                        You have completed this skill check.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="results-stats">
+                                <div class="result-stat">
+                                    <span class="result-stat-label">
+                                        CORRECT ANSWERS
+                                    </span>
+                                    <strong id="result-correct">0</strong>
+                                </div>
+
+                                <div class="result-stat">
+                                    <span class="result-stat-label">
+                                        INCORRECT ANSWERS
+                                    </span>
+                                    <strong id="result-incorrect">0</strong>
+                                </div>
+
+                                <div class="result-stat">
+                                    <span class="result-stat-label">
+                                        TOTAL QUESTIONS
+                                    </span>
+                                    <strong id="result-total">20</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results actions -->
+                        <div class="results-actions">
+                            <button
+                                class="primary-button"
+                                id="review-button"
+                                type="button"
+                            >
+                                <span>Review answers</span>
+                                <span class="button-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </button>
+
+                            <button
+                                class="secondary-button"
+                                id="restart-button"
+                                type="button"
+                            >
+                                <span aria-hidden="true">↻</span>
+                                Try again
+                            </button>
+                        </div>
+
+                        <!-- Review -->
+                        <div class="review-section" id="review-section" hidden>
+                            <div class="review-heading">
+                                <div>
+                                    <span class="section-kicker">
+                                        LEARNING REVIEW
+                                    </span>
+                                    <h3>Review your answers.</h3>
+                                </div>
+
+                                <span class="review-count" id="review-count">
+                                    20 QUESTIONS
+                                </span>
+                            </div>
+
+                            <div class="review-list" id="review-list">
+                                <!-- JavaScript inserts review cards -->
+                            </div>
+
+                            <button
+                                class="secondary-button review-restart"
+                                id="review-restart-button"
+                                type="button"
+                            >
+                                <span aria-hidden="true">↻</span>
+                                Restart challenge
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    LEARNING REFERENCE
+                ================================== -->
+
+                <section
+                    class="reference-section"
+                    aria-labelledby="reference-title"
+                >
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">QUICK REFERENCE</span>
+                            <h2 id="reference-title">Keep these in mind.</h2>
+                        </div>
+
+                        <span class="section-index">CSS / 019</span>
+                    </div>
+
+                    <div class="reference-grid">
+                        <article class="reference-card">
+                            <span class="reference-label">01 / PROPERTY</span>
+
+                            <code>opacity: 0.5;</code>
+
+                            <p>
+                                Changes the transparency of the entire element,
+                                including its content and descendants.
+                            </p>
+                        </article>
+
+                        <article class="reference-card">
+                            <span class="reference-label">02 / COLOR</span>
+
+                            <code>rgb(255 90 70 / 50%)</code>
+
+                            <p>
+                                Applies alpha transparency to a color without
+                                changing the opacity of the whole element.
+                            </p>
+                        </article>
+
+                        <article class="reference-card">
+                            <span class="reference-label">03 / HEX</span>
+
+                            <code>#FF6B4A80</code>
+
+                            <p>
+                                The final two hexadecimal digits represent the
+                                alpha channel in an eight-digit HEX color.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    FINAL CTA
+                ================================== -->
+
+                <section class="final-cta">
+                    <div class="final-cta-content">
+                        <span class="section-kicker">CONTINUE LEARNING</span>
+
+                        <h2>
+                            From understanding
+                            <span>to creating.</span>
+                        </h2>
+
+                        <p>
+                            Explore the interactive lesson and experiment with
+                            opacity and alpha colors in real time.
+                        </p>
+
+                        <a
+                            class="secondary-button lesson-link"
+                            href="https://freetimezp.github.io/school-019-opacity/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span>Explore learning project</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <div class="final-cta-decoration" aria-hidden="true">
+                        <span class="cta-circle cta-circle-one"></span>
+                        <span class="cta-circle cta-circle-two"></span>
+                        <span class="cta-circle cta-circle-three"></span>
+                    </div>
+                </section>
+            </main>
+
+            <!-- =====================================
+                FOOTER
+            ====================================== -->
+
+            <footer class="site-footer">
+                <a href="#" class="footer-brand">
+                    <span class="footer-brand-mark" aria-hidden="true">T.</span>
+                    <span>TRANSLUCENT</span>
+                </a>
+
+                <p>
+                    A small step toward mastering CSS.
+                    <span>Keep building.</span>
+                </p>
+
+                <div class="footer-meta">
+                    <span>SKILL CHECK 019</span>
+                    <span class="footer-divider"></span>
+                    <span id="current-year">2026</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- =========================================
+            ACCESSIBILITY ANNOUNCEMENTS
+        ========================================== -->
+
+        <div
+            class="sr-only"
+            id="screen-reader-announcement"
+            aria-live="polite"
+            aria-atomic="true"
+        ></div>
+
+        <!-- JavaScript -->
+        <script src="./assets/js/main.js" defer></script>
+    </body>
 </html>
